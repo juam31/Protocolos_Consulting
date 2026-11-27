@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolos Consulting | Estrategia, Procesos y Tecnología</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografías corporativas Inter, Cinzel y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Configuración de paleta de colores y tipografías institucionales
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            DEFAULT: '#5B1323',
+                            dark: '#3A0914',
+                            light: '#781B30',
+                            deep: '#24040B'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC184',
+                            dark: '#9B7B3D'
+                        },
+                        charcoal: {
+                            DEFAULT: '#1A1A1A',
+                            light: '#242424',
+                            card: '#151515'
+                        },
+                        cream: {
+                            DEFAULT: '#F9F6F0',
+                            soft: '#EFE9DE'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            background-color: #1A1A1A;
+            color: #F9F6F0;
+            overflow-x: hidden;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        .glass-panel {
+            background: rgba(21, 21, 21, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.25);
+            border-radius: 1rem;
+        }
+        .card-elevated {
+            background: #151515;
+            border: 1px solid rgba(197, 160, 89, 0.22);
+            border-radius: 1rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-elevated:hover {
+            transform: translateY(-4px);
+            border-color: rgba(197, 160, 89, 0.65);
+            box-shadow: 0 14px 32px -12px rgba(91, 19, 35, 0.65);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #F9F6F0 0%, #DFC184 45%, #C5A059 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1A1A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5B1323;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-cream antialiased selection:bg-gold selection:text-burgundy-dark">
+
+    <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL -->
+    <header class="fixed w-full top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <!-- Identidad de Marca y Logo SVG con Anillos Entrelazados -->
+            <a href="#inicio" class="flex items-center gap-3 group rounded-xl focus:outline-none">
+                <div class="w-12 h-12 rounded-xl bg-burgundy-dark/80 border border-gold/30 p-1.5 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full transform group-hover:scale-105 transition-transform duration-300" aria-label="Logo Protocolos Consulting">
+                        <defs>
+                            <linearGradient id="champagneGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F9F6F0"/>
+                                <stop offset="50%" stop-color="#C5A059"/>
+                                <stop offset="100%" stop-color="#9B7B3D"/>
+                            </linearGradient>
+                            <linearGradient id="creamRing" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#F9F6F0"/>
+                                <stop offset="100%" stop-color="#DFC184"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Anillo izquierdo -->
+                        <circle cx="39" cy="50" r="22" fill="none" stroke="url(#champagneGold)" stroke-width="6.5"/>
+                        <circle cx="39" cy="50" r="14" fill="none" stroke="#C5A059" stroke-width="2.2" opacity="0.75"/>
+                        <!-- Anillo derecho entrelazado -->
+                        <circle cx="61" cy="50" r="22" fill="none" stroke="url(#creamRing)" stroke-width="6.5"/>
+                        <path d="M 48 31 A 22 22 0 0 1 56 69" fill="none" stroke="url(#champagneGold)" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="61" cy="50" r="14" fill="none" stroke="#F9F6F0" stroke-width="2" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel text-lg sm:text-xl font-bold tracking-wider text-cream">PROTOCOLOS</span>
+                    <span class="text-[10px] tracking-[0.25em] text-gold uppercase font-semibold">CONSULTING</span>
+                </div>
+            </a>
+
+            <!-- Menú de Escritorio -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-medium uppercase tracking-wider">
+                <a href="#inicio" class="text-cream hover:text-gold transition-colors py-2">Inicio</a>
+                <a href="#propuesta" class="text-cream/80 hover:text-gold transition-colors py-2">Propuesta</a>
+                <a href="#servicios" class="text-cream/80 hover:text-gold transition-colors py-2">Servicios</a>
+                <a href="#calculadora" class="text-cream/80 hover:text-gold transition-colors py-2">Calculadora</a>
+                <a href="#equipo" class="text-cream/80 hover:text-gold transition-colors py-2">Equipo</a>
+                <a href="#contacto" class="text-cream/80 hover:text-gold transition-colors py-2">Contacto</a>
+            </nav>
+
+            <!-- Botón CTA -->
+            <div class="hidden md:flex items-center">
+                <a href="#contacto" class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-light border border-gold/45 text-cream rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-md">
+                    Consultar Ahora
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-3 rounded-xl bg-burgundy-dark/70 border border-gold/30 text-gold hover:text-cream transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal-light border-b border-gold/25 px-4 pt-3 pb-6 space-y-2 text-xs uppercase font-medium">
+            <a href="#inicio" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Inicio</a>
+            <a href="#propuesta" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Propuesta de Valor</a>
+            <a href="#servicios" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Servicios</a>
+            <a href="#calculadora" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Calculadora de Diagnóstico</a>
+            <a href="#equipo" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Equipo</a>
+            <a href="#contacto" class="block text-cream/90 hover:text-gold py-2.5 px-3 rounded-lg hover:bg-charcoal">Contacto</a>
+            <div class="pt-2">
+                <a href="#contacto" class="block w-full text-center px-4 py-3 bg-burgundy hover:bg-burgundy-light border border-gold/40 text-cream rounded-xl uppercase font-semibold tracking-wider">
+                    Consultar Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1) HERO EJECUTIVO Y PROPUESTA DE VALOR GENERAL -->
+    <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 bg-gradient-to-b from-burgundy-dark via-charcoal to-charcoal border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+
+                <!-- Lema Institucional -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold/40 bg-burgundy/50 text-gold-light text-xs font-semibold tracking-[0.2em] uppercase mb-7">
+                    <i class="fa-solid fa-compass-drafting text-gold"></i>
+                    <span>ESTRATEGIA | PROCESOS | TECNOLOGÍA</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-cream leading-tight tracking-wide mb-6">
+                    Soluciones Corporativas con <span class="gold-text">Orden, Claridad y Respaldo Técnico</span>
+                </h1>
+
+                <!-- Descripción General -->
+                <p class="text-base sm:text-lg text-cream/80 font-light leading-relaxed max-w-3xl mx-auto mb-10">
+                    En <strong class="text-gold font-semibold">Protocolos Consulting</strong> acompañamos a organizaciones de distintos sectores para alinear su dirección estratégica, estandarizar procesos operativos y fortalecer su infraestructura tecnológica con criterios de seguridad, continuidad y escalabilidad.
+                </p>
+
+                <!-- Acciones Principales -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#servicios" class="w-full sm:w-auto px-7 py-3.5 bg-burgundy hover:bg-burgundy-light border border-gold/50 text-cream font-semibold text-xs uppercase tracking-wider rounded-xl transition-all duration-300 shadow-lg">
+                        Explorar Servicios
+                    </a>
+                    <a href="#calculadora" class="w-full sm:w-auto px-7 py-3.5 bg-charcoal-light hover:bg-burgundy-dark/70 border border-gold/30 text-gold-light hover:text-cream font-semibold text-xs uppercase tracking-wider rounded-xl transition-all duration-300">
+                        Usar Calculadora
+                    </a>
+                </div>
+            </div>
+
+            <!-- Propuesta de Valor General -->
+            <div id="propuesta" class="mt-16 pt-12 border-t border-gold/20 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel p-6">
+                    <div class="w-11 h-11 rounded-xl bg-burgundy/70 border border-gold/35 flex items-center justify-center text-gold mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h2 class="text-base font-cinzel font-bold text-cream mb-2">Visión Integral</h2>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Integramos decisiones de negocio, flujos de trabajo y arquitectura técnica para evitar soluciones aisladas o improvisadas.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6">
+                    <div class="w-11 h-11 rounded-xl bg-burgundy/70 border border-gold/35 flex items-center justify-center text-gold mb-4">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <h2 class="text-base font-cinzel font-bold text-cream mb-2">Seguridad y Estándares</h2>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Aplicamos buenas prácticas de segmentación, control de accesos, cifrado de información y documentación técnica verificable.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6">
+                    <div class="w-11 h-11 rounded-xl bg-burgundy/70 border border-gold/35 flex items-center justify-center text-gold mb-4">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                    </div>
+                    <h2 class="text-base font-cinzel font-bold text-cream mb-2">Adaptación Continua</h2>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Diseñamos marcos de trabajo y entornos preparados para crecer junto con la operación diaria de cada organización.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2) TRES PILARES DE SERVICIOS -->
+    <section id="servicios" class="py-20 sm:py-24 bg-charcoal border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-semibold text-gold tracking-widest uppercase block mb-2">Áreas de Especialización</span>
+                <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-cream mb-4">Tres Pilares de Servicios</h2>
+                <p class="text-sm text-cream/75 font-light leading-relaxed">
+                    Estructuramos nuestra consultoría en tres ejes complementarios que permiten ordenar la gestión, optimizar la operación y sostener la tecnología.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Pilar 1: Estrategia Empresarial -->
+                <article class="card-elevated p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold text-2xl mb-6">
+                            <i class="fa-solid fa-chess"></i>
+                        </div>
+                        <h3 class="text-xl font-cinzel font-bold text-cream mb-3">Estrategia Empresarial</h3>
+                        <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed mb-6">
+                            Definición de lineamientos, prioridades y planes de acción para alinear la operación cotidiana con los objetivos de crecimiento y control institucional.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/85 border-t border-gold/15 pt-5">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Diagnóstico organizacional y plan de transformación</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Gobierno corporativo y gestión de riesgos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Priorización de inversiones y hojas de ruta</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-7 pt-4 border-t border-gold/15">
+                        <a href="#contacto" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-cream transition-colors">
+                            <span>Solicitar información</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Pilar 2: Optimización de Procesos -->
+                <article class="card-elevated p-7 sm:p-8 flex flex-col justify-between border-gold/40">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold text-2xl mb-6">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h3 class="text-xl font-cinzel font-bold text-cream mb-3">Optimización de Procesos</h3>
+                        <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed mb-6">
+                            Relevamiento, normalización y mejora de circuitos internos para reducir demoras, eliminar tareas duplicadas y establecer responsabilidades claras.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/85 border-t border-gold/15 pt-5">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Mapeo y estandarización de flujos operativos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Reducción de cuellos de botella y reprocesos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Protocolos operativos y métricas de seguimiento</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-7 pt-4 border-t border-gold/15">
+                        <a href="#contacto" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-cream transition-colors">
+                            <span>Solicitar información</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Pilar 3: Infraestructura Tecnológica -->
+                <article class="card-elevated p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold text-2xl mb-6">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-cinzel font-bold text-cream mb-3">Infraestructura Tecnológica</h3>
+                        <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed mb-6">
+                            Diseño, segmentación y aseguramiento de redes, conectividad inter-sede, servidores y servicios de intercambio de archivos con enfoque en estabilidad.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-cream/85 border-t border-gold/15 pt-5">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Segmentación de red, VLANs y topologías multi-sede</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Políticas de firewall, VPN y control perimetral</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-gold mt-1 text-xs"></i>
+                                <span>Transferencia segura de archivos y administración de servidores</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-7 pt-4 border-t border-gold/15">
+                        <a href="#contacto" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-cream transition-colors">
+                            <span>Solicitar información</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) CALCULADORA INTERACTIVA DE ESTIMACIÓN / DIAGNÓSTICO -->
+    <section id="calculadora" class="py-20 sm:py-24 bg-charcoal-light border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-semibold text-gold tracking-widest uppercase block mb-2">Herramienta de Diagnóstico</span>
+                <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-cream mb-4">Calculadora de Infraestructura y Eficiencia</h2>
+                <p class="text-sm text-cream/75 font-light leading-relaxed">
+                    Configure los parámetros generales de su operación para obtener una estimación orientativa de madurez tecnológica, eficiencia de procesos y nivel de resguardo.
+                </p>
+            </div>
+
+            <div class="glass-panel p-6 sm:p-10 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Controles de Entrada -->
+                    <div class="lg:col-span-7 space-y-6">
+
+                        <!-- Puestos / Usuarios -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="calc-users" class="text-xs font-semibold uppercase tracking-wider text-cream">
+                                    Puestos de Trabajo / Usuarios
+                                </label>
+                                <span id="out-users" class="text-sm font-bold text-gold">80 usuarios</span>
+                            </div>
+                            <input id="calc-users" type="range" min="10" max="400" step="10" value="80"
+                                class="w-full h-2 bg-charcoal rounded-lg appearance-none cursor-pointer accent-gold">
+                            <div class="flex justify-between text-[11px] text-cream/55 mt-1">
+                                <span>10</span>
+                                <span>200</span>
+                                <span>400</span>
+                            </div>
+                        </div>
+
+                        <!-- Sedes o Áreas Operativas -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="calc-sites" class="text-xs font-semibold uppercase tracking-wider text-cream">
+                                    Sedes o Áreas Operativas
+                                </label>
+                                <span id="out-sites" class="text-sm font-bold text-gold">3 sedes/áreas</span>
+                            </div>
+                            <input id="calc-sites" type="range" min="1" max="12" step="1" value="3"
+                                class="w-full h-2 bg-charcoal rounded-lg appearance-none cursor-pointer accent-gold">
+                            <div class="flex justify-between text-[11px] text-cream/55 mt-1">
+                                <span>1</span>
+                                <span>6</span>
+                                <span>12</span>
+                            </div>
+                        </div>
+
+                        <!-- Nivel de Estandarización de Procesos -->
+                        <div>
+                            <label for="calc-process" class="block text-xs font-semibold uppercase tracking-wider text-cream mb-2">
+                                Estandarización de Procesos Actuales
+                            </label>
+                            <select id="calc-process" class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none">
+                                <option value="informal">Informal / Manual sin documentar</option>
+                                <option value="partial" selected>Parcial / En proceso de ordenamiento</option>
+                                <option value="formal">Documentado y auditado periódicamente</option>
+                            </select>
+                        </div>
+
+                        <!-- Nivel de Seguridad y Segmentación -->
+                        <div>
+                            <label for="calc-security" class="block text-xs font-semibold uppercase tracking-wider text-cream mb-2">
+                                Segmentación de Red y Transferencia Segura
+                            </label>
+                            <select id="calc-security" class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none">
+                                <option value="basic">Red plana / protocolos legacy</option>
+                                <option value="segmented" selected>Segmentación parcial / controles básicos</option>
+                                <option value="hardened">Segmentada, cifrada y con control de accesos</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Resultados Estimados -->
+                    <div class="lg:col-span-5 bg-charcoal rounded-2xl p-6 border border-gold/25 space-y-5">
+                        <div class="flex items-center justify-between border-b border-gold/15 pb-3">
+                            <h3 class="text-xs font-semibold uppercase tracking-widest text-gold">Diagnóstico Estimado</h3>
+                            <span id="out-level" class="px-2.5 py-1 rounded-full bg-burgundy text-cream text-[11px] font-semibold">Intermedio</span>
+                        </div>
+
+                        <!-- Índice de Madurez -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-cream/80">Índice de Madurez Operativa y TI</span>
+                                <span id="out-score" class="font-bold text-gold">64%</span>
+                            </div>
+                            <div class="w-full h-3 bg-charcoal-light rounded-full overflow-hidden border border-gold/15">
+                                <div id="out-bar" class="h-full bg-gradient-to-r from-burgundy-light to-gold transition-all duration-300" style="width: 64%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Potencial de Mejora en Eficiencia -->
+                        <div class="p-4 rounded-xl bg-charcoal-light border border-gold/15">
+                            <div class="text-[11px] uppercase tracking-wider text-cream/65">Ganancia Estimada de Eficiencia</div>
+                            <div id="out-efficiency" class="text-2xl font-cinzel font-bold text-gold mt-1">+24%</div>
+                            <p id="out-recommendation" class="text-xs text-cream/80 mt-2 leading-relaxed">
+                                Conviene formalizar procedimientos clave y reforzar la segmentación entre áreas y sedes.
+                            </p>
+                        </div>
+
+                        <a href="#contacto" class="block w-full text-center py-3 px-4 bg-burgundy hover:bg-burgundy-light border border-gold/45 text-cream text-xs font-semibold uppercase tracking-wider rounded-xl transition-all">
+                            Solicitar Evaluación Completa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4) EQUIPO -->
+    <section id="equipo" class="py-20 sm:py-24 bg-charcoal border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-semibold text-gold tracking-widest uppercase block mb-2">Quiénes Conforman la Firma</span>
+                <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-cream mb-4">Equipo de Protocolos Consulting</h2>
+                <p class="text-sm text-cream/75 font-light leading-relaxed">
+                    Trabajamos de forma directa y cercana con cada organización para acompañar la implementación de mejoras reales y sostenibles.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Integrante 1 -->
+                <div class="card-elevated p-7 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-burgundy border border-gold/45 flex items-center justify-center text-gold font-cinzel text-xl font-bold mx-auto mb-4">
+                        AJ
+                    </div>
+                    <h3 class="text-lg font-cinzel font-bold text-cream">Acuña Juan</h3>
+                    <p class="text-xs uppercase tracking-widest text-gold font-semibold mt-1 mb-3">Consultor</p>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Participa en el diseño de soluciones, análisis de requerimientos y acompañamiento en proyectos de estrategia, procesos y tecnología.
+                    </p>
+                </div>
+
+                <!-- Integrante 2 -->
+                <div class="card-elevated p-7 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-burgundy border border-gold/45 flex items-center justify-center text-gold font-cinzel text-xl font-bold mx-auto mb-4">
+                        NE
+                    </div>
+                    <h3 class="text-lg font-cinzel font-bold text-cream">Natucci Enzo</h3>
+                    <p class="text-xs uppercase tracking-widest text-gold font-semibold mt-1 mb-3">Consultor</p>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Colabora en la estructuración de procesos operativos, evaluación de circuitos de trabajo y definición de criterios de mejora.
+                    </p>
+                </div>
+
+                <!-- Integrante 3 -->
+                <div class="card-elevated p-7 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-burgundy border border-gold/45 flex items-center justify-center text-gold font-cinzel text-xl font-bold mx-auto mb-4">
+                        QA
+                    </div>
+                    <h3 class="text-lg font-cinzel font-bold text-cream">Quintana Agustin</h3>
+                    <p class="text-xs uppercase tracking-widest text-gold font-semibold mt-1 mb-3">Consultor</p>
+                    <p class="text-xs sm:text-sm text-cream/75 font-light leading-relaxed">
+                        Interviene en el relevamiento técnico, arquitectura de infraestructura y soporte metodológico para la puesta en marcha de soluciones.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) CONTACTO -->
+    <section id="contacto" class="py-20 sm:py-24 bg-charcoal-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                <!-- Datos Institucionales de Contacto -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold text-gold tracking-widest uppercase block mb-2">Canales Oficiales</span>
+                        <h2 class="text-3xl font-cinzel font-bold text-cream mb-3">Contacto</h2>
+                        <p class="text-sm text-cream/75 font-light leading-relaxed">
+                            Comuníquese con Protocolos Consulting para coordinar una reunión o realizar consultas generales y de soporte técnico.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Dirección -->
+                        <div class="glass-panel p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-gold font-semibold">Dirección</div>
+                                <p class="text-sm text-cream mt-0.5">Av. Hipólito Yrigoyen, José C. Paz, Buenos Aires, Argentina</p>
+                            </div>
+                        </div>
+
+                        <!-- Correo General -->
+                        <div class="glass-panel p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-gold font-semibold">Correo de Contacto</div>
+                                <p class="text-sm text-cream mt-0.5 break-all">contacto@protocolosconsulting.com</p>
+                            </div>
+                        </div>
+
+                        <!-- Correo de Soporte -->
+                        <div class="glass-panel p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-burgundy border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-gold font-semibold">Correo de Soporte</div>
+                                <p class="text-sm text-cream mt-0.5 break-all">soporte@protocolosconsulting.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Consulta -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8">
+                    <h3 class="text-xl font-cinzel font-bold text-cream mb-5">Envíe su Consulta</h3>
+
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-2">
+                                    Nombre y Apellido
+                                </label>
+                                <input id="contact-name" type="text" required placeholder="Su nombre completo"
+                                    class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-2">
+                                    Correo Electrónico
+                                </label>
+                                <input id="contact-email" type="email" required placeholder="nombre@empresa.com"
+                                    class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-area" class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-2">
+                                Área de Interés
+                            </label>
+                            <select id="contact-area" class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none">
+                                <option value="Estrategia Empresarial">Estrategia Empresarial</option>
+                                <option value="Optimización de Procesos">Optimización de Procesos</option>
+                                <option value="Infraestructura Tecnológica">Infraestructura Tecnológica</option>
+                                <option value="Consulta General">Consulta General</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-2">
+                                Mensaje
+                            </label>
+                            <textarea id="contact-message" rows="4" required placeholder="Cuéntenos brevemente en qué podemos asistirle..."
+                                class="w-full bg-charcoal text-cream text-xs sm:text-sm rounded-xl p-3.5 border border-gold/25 focus:border-gold focus:outline-none"></textarea>
+                        </div>
+
+                        <p id="form-feedback" class="hidden text-xs rounded-xl px-4 py-3 border"></p>
+
+                        <button type="submit" class="w-full py-3.5 px-6 bg-burgundy hover:bg-burgundy-light border border-gold/50 text-cream text-xs font-bold uppercase tracking-widest rounded-xl transition-all duration-300">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-charcoal border-t border-gold/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-cream/70">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+                <span class="font-cinzel font-bold text-cream tracking-wider">PROTOCOLOS CONSULTING</span>
+                <span class="hidden sm:inline text-gold/50">|</span>
+                <span class="text-gold font-medium tracking-wider uppercase">ESTRATEGIA | PROCESOS | TECNOLOGÍA</span>
+            </div>
+            <div class="text-center md:text-right">
+                <p>Av. Hipólito Yrigoyen, José C. Paz, Buenos Aires, Argentina</p>
+                <p class="text-cream/60 mt-0.5">contacto@protocolosconsulting.com · soporte@protocolosconsulting.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VENTANA MODAL DE CONFIRMACIÓN (SIN ALERTAS NATIVAS) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="glass-panel p-7 sm:p-8 max-w-md w-full text-center border-gold/50">
+            <div class="w-14 h-14 rounded-2xl bg-burgundy border border-gold/50 text-gold text-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-cinzel font-bold text-cream mb-2">Consulta Registrada</h3>
+            <p id="modal-description" class="text-xs sm:text-sm text-cream/80 leading-relaxed mb-6">
+                Su mensaje ha sido preparado correctamente. También puede escribir directamente a contacto@protocolosconsulting.com o soporte@protocolosconsulting.com.
+            </p>
+            <button id="close-modal-btn" type="button" class="px-6 py-3 bg-burgundy hover:bg-burgundy-light border border-gold/50 text-cream text-xs font-semibold uppercase tracking-wider rounded-xl transition-colors">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Inicializa la interactividad del sitio con manejo seguro de errores.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Control del menú móvil
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+
+                if (mobileBtn && mobileMenu) {
+                    mobileBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+
+                    mobileMenu.querySelectorAll('a').forEach((link) => {
+                        link.addEventListener('click', () => {
+                            mobileMenu.classList.add('hidden');
+                        });
+                    });
+                }
+
+                // Elementos de la calculadora interactiva
+                const usersInput = document.getElementById('calc-users');
+                const sitesInput = document.getElementById('calc-sites');
+                const processSelect = document.getElementById('calc-process');
+                const securitySelect = document.getElementById('calc-security');
+
+                const outUsers = document.getElementById('out-users');
+                const outSites = document.getElementById('out-sites');
+                const outLevel = document.getElementById('out-level');
+                const outScore = document.getElementById('out-score');
+                const outBar = document.getElementById('out-bar');
+                const outEfficiency = document.getElementById('out-efficiency');
+                const outRecommendation = document.getElementById('out-recommendation');
+
+                /**
+                 * Calcula el puntaje de madurez y la ganancia orientativa de eficiencia.
+                 */
+                function recalculateDiagnostic() {
+                    if (!usersInput || !sitesInput || !processSelect || !securitySelect) return;
+
+                    const users = Number(usersInput.value) || 10;
+                    const sites = Number(sitesInput.value) || 1;
+                    const processVal = processSelect.value;
+                    const securityVal = securitySelect.value;
+
+                    outUsers.textContent = `${users} usuarios`;
+                    outSites.textContent = `${sites} ${sites === 1 ? 'sede/área' : 'sedes/áreas'}`;
+
+                    let score = 25;
+
+                    // Puntaje según estandarización de procesos
+                    if (processVal === 'informal') score += 5;
+                    else if (processVal === 'partial') score += 20;
+                    else if (processVal === 'formal') score += 35;
+
+                    // Puntaje según seguridad y segmentación
+                    if (securityVal === 'basic') score += 5;
+                    else if (securityVal === 'segmented') score += 20;
+                    else if (securityVal === 'hardened') score += 35;
+
+                    // Ajuste moderado según complejidad multi-sede y volumen
+                    if (sites <= 2 && users <= 50) {
+                        score += 5;
+                    } else if (sites >= 6 && securityVal === 'basic') {
+                        score -= 5;
+                    }
+
+                    score = Math.max(15, Math.min(98, score));
+
+                    const efficiencyGain = Math.max(10, Math.min(45, Math.round((100 - score) * 0.65 + (sites * 1.2))));
+
+                    let levelText = 'Inicial';
+                    let recommendationText = 'Priorice el ordenamiento de procesos clave y la segmentación base de su red.';
+
+                    if (score >= 75) {
+                        levelText = 'Consolidado';
+                        recommendationText = 'Buen nivel base; conviene enfocarse en optimización continua, métricas y resiliencia.';
+                    } else if (score >= 45) {
+                        levelText = 'Intermedio';
+                        recommendationText = 'Conviene formalizar procedimientos clave y reforzar la segmentación entre áreas y sedes.';
+                    }
+
+                    if (outLevel) outLevel.textContent = levelText;
+                    if (outScore) outScore.textContent = `${score}%`;
+                    if (outBar) outBar.style.width = `${score}%`;
+                    if (outEfficiency) outEfficiency.textContent = `+${efficiencyGain}%`;
+                    if (outRecommendation) outRecommendation.textContent = recommendationText;
+                }
+
+                [usersInput, sitesInput, processSelect, securitySelect].forEach((control) => {
+                    if (control) {
+                        control.addEventListener('input', recalculateDiagnostic);
+                        control.addEventListener('change', recalculateDiagnostic);
+                    }
+                });
+
+                recalculateDiagnostic();
+
+                // Gestión del formulario de contacto y modal de confirmación
+                const contactForm = document.getElementById('contact-form');
+                const formFeedback = document.getElementById('form-feedback');
+                const confirmModal = document.getElementById('confirm-modal');
+                const modalDescription = document.getElementById('modal-description');
+                const closeModalBtn = document.getElementById('close-modal-btn');
+
+                function openConfirmModal(message) {
+                    if (modalDescription && message) {
+                        modalDescription.textContent = message;
+                    }
+                    if (confirmModal) {
+                        confirmModal.classList.remove('hidden');
+                    }
+                }
+
+                function closeConfirmModal() {
+                    if (confirmModal) {
+                        confirmModal.classList.add('hidden');
+                    }
+                }
+
+                if (closeModalBtn) {
+                    closeModalBtn.addEventListener('click', closeConfirmModal);
+                }
+
+                if (confirmModal) {
+                    confirmModal.addEventListener('click', (event) => {
+                        if (event.target === confirmModal) {
+                            closeConfirmModal();
+                        }
+                    });
+                }
+
+                if (contactForm) {
+                    contactForm.addEventListener('submit', (event) => {
+                        event.preventDefault();
+
+                        const nameField = document.getElementById('contact-name');
+                        const emailField = document.getElementById('contact-email');
+                        const areaField = document.getElementById('contact-area');
+                        const messageField = document.getElementById('contact-message');
+
+                        const nameValue = nameField ? nameField.value.trim() : '';
+                        const emailValue = emailField ? emailField.value.trim() : '';
+                        const areaValue = areaField ? areaField.value : 'Consulta General';
+                        const messageValue = messageField ? messageField.value.trim() : '';
+
+                        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                        if (!nameValue || !emailPattern.test(emailValue) || !messageValue) {
+                            if (formFeedback) {
+                                formFeedback.textContent = 'Por favor complete su nombre, un correo electrónico válido y su mensaje.';
+                                formFeedback.className = 'text-xs rounded-xl px-4 py-3 border border-rose-500/50 bg-rose-950/50 text-rose-200';
+                            }
+                            return;
+                        }
+
+                        if (formFeedback) {
+                            formFeedback.classList.add('hidden');
+                        }
+
+                        openConfirmModal(
+                            `Gracias, ${nameValue}. Su consulta sobre "${areaValue}" quedó lista para canalizarse a través de contacto@protocolosconsulting.com o soporte@protocolosconsulting.com.`
+                        );
+
+                        contactForm.reset();
+                    });
+                }
+            } catch (error) {
+                console.error('Error al inicializar la página de Protocolos Consulting:', error);
+            }
+        });
+    </script>
+</body>
+</html>
